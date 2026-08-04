@@ -1,8 +1,11 @@
+import { toMonthIndex, type DateSpan } from '../lib/date'
+
 export interface ExperienceEntry {
   role: string
   company: string
   companyDetail?: string
-  period: string
+  start: DateSpan
+  end: DateSpan | null
   bullets: string[]
 }
 
@@ -26,15 +29,17 @@ export const contact = {
   github: 'https://github.com/joshlanuevo',
 }
 
-export const summary =
-  'Full Stack Developer with 2+ years of experience across mobile and web, specializing in native Android development (Kotlin, Jetpack Compose, MVVM, Clean Architecture) and end-to-end web systems (Node.js, Express, AWS Lambda, Vue.js, ReactJS). Shipped and maintained features for live Play Store apps (Squadzip, XinChat), including offline-first architectures, real-time push notifications, and role-based access systems. Currently building full-stack booking and partner-management systems, migrating legacy PHP infrastructure to serverless Node.js.'
+export function getSummary(yearsOfExperience: number) {
+  return `Full Stack Developer with ${yearsOfExperience}+ years of experience across mobile and web, specializing in native Android development (Kotlin, Jetpack Compose, MVVM, Clean Architecture) and end-to-end web systems (Node.js, Express, AWS Lambda, Vue.js, ReactJS). Shipped and maintained features for live Play Store apps (Squadzip, XinChat), including offline-first architectures, real-time push notifications, and role-based access systems. Currently building full-stack booking and partner-management systems, migrating legacy PHP infrastructure to serverless Node.js.`
+}
 
 export const experience: ExperienceEntry[] = [
   {
     role: 'Full Stack Developer',
     company: 'Pinoy Online Travel Biz',
     companyDetail: 'B2B Travel Portal Solution Provider in the Philippines',
-    period: 'May 2025 – Present',
+    start: { year: 2025, month: 5 },
+    end: null,
     bullets: [
       'Built a full end-to-end automated booking system covering reservation, payment processing, and booking confirmation — replacing a previously manual workflow',
       'Developed and launched white-label partner booking sites with customizable branding and configuration per client',
@@ -48,7 +53,8 @@ export const experience: ExperienceEntry[] = [
   {
     role: 'Full Stack Developer (Part-time)',
     company: 'Pinoy Online Travel Biz',
-    period: 'Mar 2025 – May 2025',
+    start: { year: 2025, month: 3 },
+    end: { year: 2025, month: 5 },
     bullets: [
       'Migrated 2 legacy PHP modules to Node.js using AWS Lambda serverless architecture, improving scalability and maintainability',
       'Integrated migrated modules into the frontend UI for seamless end-to-end functionality',
@@ -58,7 +64,8 @@ export const experience: ExperienceEntry[] = [
     role: 'Software Engineer (Contract, Concurrent)',
     company: 'Confidential Client',
     companyDetail: 'Part-time contract engagement alongside the Full Stack Developer role above',
-    period: 'Sep 2025 – Jun 2026',
+    start: { year: 2025, month: 9 },
+    end: { year: 2026, month: 6 },
     bullets: [
       'Developed and reskinned game interfaces for a confidential client using TypeScript and Phaser',
       'Customized visual assets, themes, and UI components to match client branding requirements',
@@ -69,7 +76,8 @@ export const experience: ExperienceEntry[] = [
     role: 'Android App Developer',
     company: 'Squadzip',
     companyDetail: 'Makati, National Capital Region, Philippines',
-    period: 'Aug 2024 – May 2025',
+    start: { year: 2024, month: 8 },
+    end: { year: 2025, month: 5 },
     bullets: [
       'Implemented Trails Phase 2 feature — enabling real-time route recording for travelling users with full offline support',
       'Developed user hierarchy functionality, managing UI visibility and access control based on user roles and permission levels',
@@ -82,7 +90,8 @@ export const experience: ExperienceEntry[] = [
     role: 'Android App Developer',
     company: 'Live700 Software Inc.',
     companyDetail: 'Makati, National Capital Region, Philippines',
-    period: 'Sep 2023 – Oct 2024',
+    start: { year: 2023, month: 9 },
+    end: { year: 2024, month: 10 },
     bullets: [
       'Integrated push notifications using Jiguang (JPush) to deliver real-time alerts to users',
       "Implemented and improved UI components to enhance the chat experience and modernize the app's interface",
@@ -95,7 +104,8 @@ export const experience: ExperienceEntry[] = [
     role: 'Frontend Developer',
     company: 'Sparklestar International Corporation',
     companyDetail: 'Internship · Sampaloc, Manila',
-    period: 'Aug 2023 – Sep 2023',
+    start: { year: 2023, month: 8 },
+    end: { year: 2023, month: 9 },
     bullets: [
       'Fixed UI bugs in the company dashboard using ReactJS and TypeScript',
       'Identified and resolved frontend issues to improve dashboard stability and user experience',
@@ -103,6 +113,11 @@ export const experience: ExperienceEntry[] = [
     ],
   },
 ]
+
+export const earliestExperienceStart: DateSpan = experience.reduce((earliest, job) =>
+  toMonthIndex(job.start) < toMonthIndex(earliest) ? job.start : earliest,
+  experience[0].start,
+)
 
 export const skills: SkillGroup[] = [
   {

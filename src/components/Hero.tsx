@@ -1,7 +1,10 @@
-import { contact, summary } from '../data/resume'
+import { contact, earliestExperienceStart, getSummary } from '../data/resume'
+import { yearsOfExperience } from '../lib/date'
 import { GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from './icons'
 
 export default function Hero() {
+  const summary = getSummary(yearsOfExperience(earliestExperienceStart))
+
   return (
     <section id="top" className="mx-auto max-w-3xl px-6 pb-16 pt-14 sm:pt-20">
       <p className="font-mono text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500">
