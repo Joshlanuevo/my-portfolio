@@ -1,6 +1,6 @@
 import { contact, earliestExperienceStart, getSummary } from '../data/resume'
 import { yearsOfExperience } from '../lib/date'
-import { GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from './icons'
+import { GitHubIcon, LinkedInIcon, LocationIcon, MailIcon, PhoneIcon } from './icons'
 
 export default function Hero() {
   const summary = getSummary(yearsOfExperience(earliestExperienceStart))
@@ -17,6 +17,9 @@ export default function Hero() {
         {summary}
       </p>
       <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-600 dark:text-gray-400">
+        <span className="flex items-center gap-2">
+          <LocationIcon /> {contact.location}
+        </span>
         <a href={`mailto:${contact.email}`} className="flex items-center gap-2 transition-colors hover:text-gray-900 dark:hover:text-white">
           <MailIcon /> {contact.email}
         </a>
