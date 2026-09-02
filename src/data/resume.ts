@@ -46,6 +46,7 @@ export const experience: ExperienceEntry[] = [
       'Migrated legacy PHP modules to Node.js on AWS Lambda, moving core booking logic to a serverless architecture and cutting the maintenance burden of the legacy stack',
       "Built white-label partner booking sites with per-client branding and configuration, supporting a network of 73 partner agencies on LakbayHub, the company's B2B travel portal",
       'Integrated QuickBooks for automated accounting, eliminating manual entry of bookings, payments, and refunds across every transaction the platform processed',
+      'Implemented TOTP-based two-factor authentication (Google2FA) across platform logins, hardening accounts that handle live booking and payment data',
       'Built a Sales Reports API giving internal teams revenue tracking and booking insights previously assembled by hand, plus a Promos API serving promotional offers platform-wide',
       'Shipped a customizable voucher generation system using TinyMCE, letting staff produce branded travel vouchers without developer involvement',
     ],
@@ -104,7 +105,7 @@ export const earliestExperienceStart: DateSpan = experience.reduce((earliest, jo
 export const skills: SkillGroup[] = [
   {
     category: 'Backend',
-    items: ['PHP (CodeIgniter 4)', 'Node.js', 'Express.js', 'AWS Lambda', 'Serverless Architecture', 'REST APIs', 'QuickBooks API'],
+    items: ['PHP (CodeIgniter 4)', 'Node.js', 'Express.js', 'AWS Lambda', 'Serverless Architecture', 'REST APIs', 'QuickBooks API', 'Google2FA', 'Twilio'],
   },
   {
     category: 'Frontend',
