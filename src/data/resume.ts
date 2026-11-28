@@ -32,7 +32,7 @@ export const contact = {
 }
 
 export function getSummary(yearsOfExperience: number) {
-  return `Full Stack Developer with ${yearsOfExperience}+ years building production systems end to end — Node.js and Express on AWS Lambda, Vue.js and React on the front end. At Pinoy Online Travel Biz I designed and built the B2C booking platform that runs the company's direct travel sales — ~60 bookings a month, ₱20M+ in confirmed value — migrated legacy PHP infrastructure to serverless Node.js, and maintained LakbayHub, the company's B2B portal serving 73 partner agencies. Previously spent two years in native Android development (Kotlin, Jetpack Compose), shipping features for live Play Store apps.`
+  return `Full Stack Developer with ${yearsOfExperience}+ years building production systems end to end — Node.js and Express on AWS Lambda, Vue.js and React on the front end. At Pinoy Online Travel Biz I designed and built the B2C booking platform that runs the company's direct travel sales — ~60 bookings a month, ₱20M+ in confirmed value — migrated legacy PHP infrastructure to serverless Node.js, and maintained LakbayHub, the company's B2B portal serving 73 partner agencies. Previously spent two years in mobile development (Kotlin, Jetpack Compose, Flutter), shipping features for live Play Store apps.`
 }
 
 export const experience: ExperienceEntry[] = [
@@ -59,7 +59,7 @@ export const experience: ExperienceEntry[] = [
     start: { year: 2025, month: 9 },
     end: { year: 2026, month: 6 },
     bullets: [
-      'Built and reskinned game interfaces in TypeScript and Phaser, customizing assets, themes, and UI components to client branding across repeated reskin iterations on a shared, reusable component structure',
+      'Built and reskinned game interfaces in TypeScript, Phaser, and Flutter, customizing assets, themes, and UI components to client branding across repeated reskin iterations on a shared, reusable component structure',
     ],
   },
   {
@@ -84,6 +84,7 @@ export const experience: ExperienceEntry[] = [
       'Integrated real-time push notifications via Jiguang (JPush) for message and activity alerts',
       'Consumed and integrated REST APIs for messaging, authentication, and data sync; rebuilt UI components to modernize the chat experience',
       "Added multi-language localization to widen the app's addressable user base",
+      "Extended through Oct 2024 at management's request to develop the Flutter version of the app, migrating it from native Android alongside the development team",
     ],
   },
   {
@@ -118,7 +119,7 @@ export const skills: SkillGroup[] = [
   },
   {
     category: 'Mobile',
-    items: ['Kotlin', 'Jetpack Compose', 'MVVM', 'Clean Architecture', 'Android SDK', 'Coroutines', 'Retrofit'],
+    items: ['Kotlin', 'Jetpack Compose', 'Flutter', 'Dart', 'MVVM', 'Clean Architecture', 'Android SDK', 'Coroutines', 'Retrofit'],
   },
   {
     category: 'Tools & Testing',
