@@ -7,9 +7,16 @@ export default function Experience() {
     <section id="experience" className="mx-auto max-w-3xl px-6 py-16">
       <SectionHeading title="Work Experience" />
       <ol className="mt-10 space-y-10 border-l border-gray-200 dark:border-gray-800">
-        {experience.map((job) => (
+        {experience.map((job, i) => (
           <li key={`${job.company}-${job.role}-${job.start.year}-${job.start.month}`} className="relative pl-8">
-            <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-gray-400 dark:border-gray-950 dark:bg-gray-600" />
+            <span className="absolute -left-[5px] top-1.5 flex h-2.5 w-2.5">
+              <span
+                aria-hidden
+                className="animate-slow-ping absolute inline-flex h-full w-full rounded-full bg-gray-400 dark:bg-gray-600"
+                style={{ animationDelay: `${i * 600}ms` }}
+              />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full border-2 border-white bg-gray-400 dark:border-gray-950 dark:bg-gray-600" />
+            </span>
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
               <h3 className="text-base font-semibold text-gray-900 dark:text-white">
                 {job.role}{' '}
