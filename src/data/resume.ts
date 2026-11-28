@@ -18,6 +18,7 @@ export interface Certification {
   title: string
   issuer: string
   date: string
+  url?: string
 }
 
 export const contact = {
@@ -126,9 +127,24 @@ export const skills: SkillGroup[] = [
 ]
 
 export const certifications: Certification[] = [
-  { title: 'To-Do App with Jetpack Compose MVVM – Android Development', issuer: 'Udemy', date: 'February 2025' },
-  { title: 'Clean Architecture & SOLID Principles for Android in Kotlin', issuer: 'Udemy', date: 'January 2025' },
-  { title: 'React, NodeJS, Express & MongoDB – The MERN Full Stack Guide', issuer: 'Udemy', date: 'August 2022' },
+  {
+    title: 'To-Do App with Jetpack Compose MVVM – Android Development',
+    issuer: 'Udemy',
+    date: 'February 2025',
+    url: 'https://udemy.com/certificate/UC-1aca05d1-4273-4b4a-ac3c-6ad28225d690/',
+  },
+  {
+    title: 'Clean Architecture & SOLID Principles for Android in Kotlin',
+    issuer: 'Udemy',
+    date: 'January 2025',
+    url: 'https://udemy.com/certificate/UC-a26f1a35-4fa2-4887-9e87-438da58a8479/',
+  },
+  {
+    title: 'React, NodeJS, Express & MongoDB – The MERN Full Stack Guide',
+    issuer: 'Udemy',
+    date: 'August 2022',
+    url: 'https://udemy.com/certificate/UC-10a169e1-7eaf-41ba-8dbc-190555d959d8/',
+  },
 ]
 
 export const education = {

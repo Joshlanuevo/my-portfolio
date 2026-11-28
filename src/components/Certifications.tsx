@@ -9,7 +9,19 @@ export default function Certifications() {
         {certifications.map((cert) => (
           <li key={cert.title} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <p className="text-sm text-gray-800 dark:text-gray-300">
-              {cert.title} <span className="text-gray-500 dark:text-gray-500">· {cert.issuer}</span>
+              {cert.url ? (
+                <a
+                  href={cert.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-gray-300 decoration-1 underline-offset-4 transition-colors hover:decoration-gray-800 dark:decoration-gray-700 dark:hover:decoration-gray-300"
+                >
+                  {cert.title}
+                </a>
+              ) : (
+                cert.title
+              )}{' '}
+              <span className="text-gray-500 dark:text-gray-500">· {cert.issuer}</span>
             </p>
             <p className="font-mono text-xs text-gray-500 dark:text-gray-500">{cert.date}</p>
           </li>
