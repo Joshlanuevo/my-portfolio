@@ -5,6 +5,7 @@ import Skills from './components/Skills'
 import Certifications from './components/Certifications'
 import Education from './components/Education'
 import Footer from './components/Footer'
+import Reveal from './components/Reveal'
 
 function App() {
   return (
@@ -12,10 +13,18 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Experience />
-        <Skills />
-        <Certifications />
-        <Education />
+        <Reveal>
+          <Experience />
+        </Reveal>
+        <Reveal>
+          <Skills />
+        </Reveal>
+        <Reveal>
+          <Certifications />
+        </Reveal>
+        <Reveal>
+          <Education />
+        </Reveal>
       </main>
       <Footer />
     </div>
